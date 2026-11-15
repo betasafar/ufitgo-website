@@ -41,7 +41,7 @@ export default function TermsPage() {
               UfitGo acts as a digital marketplace connecting customers and independent service providers. We do not directly provide services. Contracts for these services are made directly between the customer and the provider. While we vet providers strictly, UfitGo is not liable for the operational delivery of third-party services.
             </p>
 
-            <h2 className="text-2xl mt-12 mb-6 pb-2 border-b border-slate-100">4. Payments and Refunds</h2>
+            <h2 id="refund" className="text-2xl mt-12 mb-6 pb-2 border-b border-slate-100 scroll-mt-24">4. Payments and Refunds</h2>
             <p>
               All payments made through UfitGo are processed using integrated third-party payment infrastructure. Refund eligibility and timelines are strictly governed by the specific cancellation policy of the independent provider associated with your booked service. UfitGo facilitates the refund process but the decision rests on the provider's predefined terms.
             </p>
