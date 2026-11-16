@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { OpenInAppButton } from '@/components/open-in-app-button'
 
 export const metadata: Metadata = {
   title: 'WeFitSave invitation',
@@ -40,12 +41,14 @@ export default async function WefitInvitation({
                 <li>Submit your request and wait for the Group Admin to approve your membership.</li>
               </ol>
             </div>
-            <a
-              className="mt-6 block rounded-full bg-[#075b38] p-4 text-center font-bold text-white"
-              href={`ufitgo://wefitsave/join?code=${encodeURIComponent(code)}`}
-            >
-              Already have UfitGo installed? Open in App
-            </a>
+            <div className="mt-6">
+              <OpenInAppButton
+                appDeepLink={`ufitgo://wefitsave/join?code=${encodeURIComponent(code)}`}
+                iosStoreUrl={ios}
+                androidStoreUrl={android}
+                buttonText="Already have UfitGo installed? Open in App"
+              />
+            </div>
             <p className="mt-6 leading-7">
               Don&apos;t have the app yet? Install UfitGo, sign in, complete your Nigerian account setup, and enter the group code in WeFitSave.
             </p>

@@ -26,6 +26,7 @@ export type Operator = {
 
 export type Package = {
   id: string // Using string for frontend routing ease, though API is number
+  slug?: string
   name: string // API: title
   type: string
   season?: "ramadan" | null
@@ -95,14 +96,29 @@ export const packages: Package[] = []
 
 export const featuredPackages = packages.slice(0, 3)
 
-export async function getPackage(id: string): Promise<Package | null> {
+export async function getPackage(idOrSlug: string): Promise<Package | null> {
   try {
+    const cleanTarget = String(idOrSlug || "").trim()
+    if (!cleanTarget) return null
     const API_URL = process.env.NEXT_PUBLIC_API_GATEWAY_URL || "http://localhost:8080"
-    const res = await fetch(`${API_URL}/api/operator/packages/public/${id}`, { cache: 'no-store' })
+    const isNumericId = /^\d+$/.test(cleanTarget)
+    const primaryEndpoint = isNumericId
+      ? `${API_URL}/api/operator/packages/public/${encodeURIComponent(cleanTarget)}`
+      : `${API_URL}/api/operator/packages/public/by-slug/${encodeURIComponent(cleanTarget)}`
+
+    let res = await fetch(primaryEndpoint, { cache: 'no-store' })
+
+    if (!res.ok && !isNumericId) {
+      res = await fetch(
+        `${API_URL}/api/operator/packages/public/${encodeURIComponent(cleanTarget)}`,
+        { cache: 'no-store' }
+      )
+    }
+
     if (!res.ok) return null
     const json = await res.json()
     if (!json.success || !json.data) return null
-    
+
     return mapPublicPackage(json.data)
   } catch (error) {
     console.error("Failed to fetch package:", error)
@@ -113,6 +129,7 @@ export async function getPackage(id: string): Promise<Package | null> {
 export function mapPublicPackage(p: any): Package {
     return {
       id: String(p.id),
+      slug: p.slug ? String(p.slug) : undefined,
       name: p.title,
       type: p.type || "",
       season: p.season ?? null,

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getPackage, formatNaira } from '@/lib/packages'
+import { OpenInAppButton } from '@/components/open-in-app-button'
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -37,17 +38,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function SharedPackageBridgePage({ params, searchParams }: Props) {
+export default async function SharedPackageBridgePage({ params, searchParams }: Readonly<Props>) {
   const { slug } = await params
   const resolvedSearch = await searchParams
   const rawRef = resolvedSearch.ref
   const refCode = typeof rawRef === 'string' ? rawRef.trim().toUpperCase() : ''
 
   const pkg = await getPackage(slug)
-  const appDeepLink = `ufitgo://pkg/${encodeURIComponent(slug)}${
+  const resolvedSlugOrId = pkg?.slug || slug
+  const resolvedWebId = pkg?.id || slug
+  const appDeepLink = `ufitgo://pkg/${encodeURIComponent(resolvedSlugOrId)}${
     refCode ? `?ref=${encodeURIComponent(refCode)}` : ''
   }`
-  const webPackageUrl = `/packages/${encodeURIComponent(slug)}${
+  const webPackageUrl = `/packages/${encodeURIComponent(resolvedWebId)}${
     refCode ? `?ref=${encodeURIComponent(refCode)}` : ''
   }`
   const iosStoreUrl = process.env.WEFIT_IOS_STORE_URL
@@ -146,12 +149,14 @@ export default async function SharedPackageBridgePage({ params, searchParams }: 
           )}
 
           <div className="space-y-2.5 pt-2">
-            <a
-              href={appDeepLink}
-              className="block w-full rounded-full bg-[#0B5334] py-4 text-center text-sm font-extrabold text-white shadow-md transition hover:bg-[#083F27]"
-            >
-              Open in UfitGo Mobile App
-            </a>
+            <OpenInAppButton
+              appDeepLink={appDeepLink}
+              webFallbackUrl={webPackageUrl}
+              iosStoreUrl={iosStoreUrl}
+              androidStoreUrl={androidStoreUrl}
+              buttonText="Open in UfitGo Mobile App"
+              accentColor="emerald"
+            />
             <Link
               href={webPackageUrl}
               className="block w-full rounded-full border-2 border-[#0B5334] bg-white py-3.5 text-center text-sm font-extrabold text-[#0B5334] transition hover:bg-[#ECFDF5]"
