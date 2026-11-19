@@ -37,7 +37,7 @@ export default async function WefitInvitation({
               <p className="font-bold text-[#173c2a]">How to join in 3 steps:</p>
               <ol className="mt-2 list-decimal space-y-1 pl-5">
                 <li>Copy the <strong>{code}</strong> group code above.</li>
-                <li>Open <strong>UfitGo</strong> → <strong>Wallet</strong> → <strong>WeFitSave</strong> → <strong>Join with Code</strong>.</li>
+                <li>Open <strong>UfitGo</strong> → <strong>Plan &amp; Save</strong> → <strong>WeFitSave</strong> → <strong>Join with Code</strong>.</li>
                 <li>Submit your request and wait for the Group Admin to approve your membership.</li>
               </ol>
             </div>
