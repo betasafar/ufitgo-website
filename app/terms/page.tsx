@@ -65,7 +65,7 @@ export default function TermsPage() {
               <strong>Your consent.</strong> Before any face check starts, the app explains what we collect and why, and asks for your separate, explicit agreement. We record when you agreed, which version of the wording you agreed to, and the device you used. How we handle face images is described in our <a href="/privacy">Privacy Policy</a>.
             </p>
             <p className="mb-4">
-              <strong>Withdrawing consent.</strong> You may withdraw your consent at any time in the app under Security Settings. When you do, we delete your saved face selfie. Until you agree again and repeat the face match, you will not be able to change your transaction PIN or secret question, or use features that need a face check to confirm it is you.
+              <strong>Withdrawing consent.</strong> You may withdraw your consent at any time, yourself, in the app under Security Settings. It takes effect immediately and we delete your saved face selfie. We do not take withdrawals of consent by email or by form. Until you agree again and repeat the face match, you will not be able to change your transaction PIN or secret question, or use features that need a face check to confirm it is you.
             </p>
             <p>
               <strong>If verification fails.</strong> We may decline, limit or suspend an account or a feature if we cannot verify your identity, if the details you give do not match official records, or if we suspect fraud. You can contact support to have a failed check reviewed.

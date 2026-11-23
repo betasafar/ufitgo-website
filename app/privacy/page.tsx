@@ -99,7 +99,7 @@ export default function PrivacyPage() {
               </li>
               <li className="flex items-start">
                 <span className="h-2 w-2 mt-2.5 mr-3 rounded-full bg-primary flex-shrink-0" />
-                <span><strong>Your choice:</strong> You can withdraw your consent at any time in the app under Security Settings. We then delete your saved selfie. You will need to agree again and repeat the face match before you can change your PIN or secret question.</span>
+                <span><strong>Your choice:</strong> You can withdraw your consent at any time, yourself, in the app under Security Settings. It takes effect immediately and we delete your saved selfie. We do not take withdrawals by email or by form. You will need to agree again and repeat the face match before you can change your PIN or secret question.</span>
               </li>
             </ul>
 
@@ -115,7 +115,7 @@ export default function PrivacyPage() {
 
             <h2 className="text-2xl mt-12 mb-6 pb-2 border-b border-slate-100">6. Your Rights</h2>
             <p>
-              Under the Nigeria Data Protection Act 2023 you may ask us for access to your personal data, ask us to correct it, ask us to delete it, object to certain processing, and withdraw any consent you gave, at any time. To use these rights, write to <a href="mailto:privacy@ufitgo.ng">privacy@ufitgo.ng</a>. If you are not satisfied with our response, you may complain to the Nigeria Data Protection Commission.
+              Under the Nigeria Data Protection Act 2023 you may ask us for access to your personal data, ask us to correct it, ask us to delete it, object to certain processing, and withdraw any consent you gave, at any time. <strong>You withdraw your face verification consent yourself, in the app, under Security Settings.</strong> It takes effect immediately and your saved face selfie is deleted. We do not take withdrawals of consent by email or by form. For any other request, write to <a href="mailto:privacy@ufitgo.ng">privacy@ufitgo.ng</a>. If you are not satisfied with our response, you may complain to the Nigeria Data Protection Commission.
             </p>
 
             <div className="mt-16 p-6 bg-slate-50 rounded-2xl border border-slate-100 text-center">
