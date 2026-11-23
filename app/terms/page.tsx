@@ -14,7 +14,7 @@ export default function TermsPage() {
             <FileText className="h-8 w-8" />
           </div>
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-slate-900 mb-4">Terms of Service</h1>
-          <p className="text-slate-500">Last updated: August 2026</p>
+          <p className="text-slate-500">Last updated: November 2026</p>
         </div>
       </div>
 
@@ -57,7 +57,21 @@ export default function TermsPage() {
               <strong>Booking Cancellations (Instant Settlement):</strong> Because UfitGo utilizes an instant settlement architecture to pay operators immediately, we cannot process automated refunds. If you need to cancel an active booking, you <strong>must contact UfitGo Support</strong>. Our support team will liaise with the operator to determine if any refund is possible according to their strict cancellation policies.
             </p>
 
-            <h2 className="text-2xl mt-12 mb-6 pb-2 border-b border-slate-100">6. Governing Law</h2>
+            <h2 className="text-2xl mt-12 mb-6 pb-2 border-b border-slate-100">6. Identity and Face Verification</h2>
+            <p className="mb-4">
+              To open a wallet or savings account, and to use some security-sensitive features, we must verify who you are. This includes checking your BVN or NIN and, where needed, a live face check in which you blink, smile, open your mouth or turn your head so that a photo of your face can be matched to the photo on your BVN or NIN.
+            </p>
+            <p className="mb-4">
+              <strong>Your consent.</strong> Before any face check starts, the app explains what we collect and why, and asks for your separate, explicit agreement. We record when you agreed, which version of the wording you agreed to, and the device you used. How we handle face images is described in our <a href="/privacy">Privacy Policy</a>.
+            </p>
+            <p className="mb-4">
+              <strong>Withdrawing consent.</strong> You may withdraw your consent at any time in the app under Security Settings. When you do, we delete your saved face selfie. Until you agree again and repeat the face match, you will not be able to change your transaction PIN or secret question, or use features that need a face check to confirm it is you.
+            </p>
+            <p>
+              <strong>If verification fails.</strong> We may decline, limit or suspend an account or a feature if we cannot verify your identity, if the details you give do not match official records, or if we suspect fraud. You can contact support to have a failed check reviewed.
+            </p>
+
+            <h2 className="text-2xl mt-12 mb-6 pb-2 border-b border-slate-100">7. Governing Law</h2>
             <p>
               These Terms shall be governed and construed in accordance with the laws of the Federal Republic of Nigeria, without regard to its conflict of law provisions.
             </p>
