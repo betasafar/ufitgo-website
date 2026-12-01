@@ -2,36 +2,36 @@ import { type PartnerType } from "./multi-step-form"
 import { Building2, Car, Wifi, MapPin } from "lucide-react"
 
 interface StepPartnerTypeProps {
-  selectedType: PartnerType
-  onSelect: (type: PartnerType) => void
+  readonly selectedType: PartnerType
+  readonly onSelect: (type: PartnerType) => void
 }
 
 export function StepPartnerType({ selectedType, onSelect }: StepPartnerTypeProps) {
   const options: { id: PartnerType; title: string; subtitle: string; icon: React.ReactNode }[] = [
     {
       id: "tour-operator",
-      title: "Tour Operator",
+      title: "Travel Operator",
       subtitle: "Hajj & Umrah packages",
       icon: <Building2 className="h-6 w-6 text-primary" />,
     },
-    {
-      id: "transport",
-      title: "Transport Provider",
-      subtitle: "Vehicle & Fleet services",
-      icon: <Car className="h-6 w-6 text-primary" />,
-    },
-    {
-      id: "sim-seller",
-      title: "SIM Seller",
-      subtitle: "Connectivity services",
-      icon: <Wifi className="h-6 w-6 text-primary" />,
-    },
-    {
-      id: "tour-guide",
-      title: "Tour Guide",
-      subtitle: "Individual guiding",
-      icon: <MapPin className="h-6 w-6 text-primary" />,
-    },
+    // {
+    //   id: "transport",
+    //   title: "Transport Provider",
+    //   subtitle: "Vehicle & Fleet services",
+    //   icon: <Car className="h-6 w-6 text-primary" />,
+    // },
+    // {
+    //   id: "sim-seller",
+    //   title: "SIM Seller",
+    //   subtitle: "Connectivity services",
+    //   icon: <Wifi className="h-6 w-6 text-primary" />,
+    // },
+    // {
+    //   id: "tour-guide",
+    //   title: "Tour Guide",
+    //   subtitle: "Individual guiding",
+    //   icon: <MapPin className="h-6 w-6 text-primary" />,
+    // },
   ]
 
   return (

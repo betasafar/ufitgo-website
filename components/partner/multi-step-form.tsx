@@ -6,7 +6,7 @@ import { StepCompanyInfo } from "./step-company-info"
 import { StepDirectorInfo } from "./step-director-info"
 import { StepUploadDocuments } from "./step-upload-documents"
 
-export type PartnerType = "tour-operator" | "transport" | "sim-seller" | "tour-guide" | null
+export type PartnerType = "tour-operator"| "transport" | "sim-seller" | "tour-guide" | null
 
 export interface PartnerFormData {
   // Step 2

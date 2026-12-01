@@ -7,8 +7,10 @@ import { InactivityTracker } from "./inactivity-tracker"
 import { SessionReauthModal } from "./session-reauth-modal"
 import { LastAuthMethodRecorder } from "./last-auth-method-recorder"
 import { PostHogAnalytics } from "./posthog-provider"
+import { usePathname } from "next/navigation"
 
 export function Providers({ children }: { children: React.ReactNode }) {
+  const isSensitiveSetup = usePathname() === "/account/setup"
   const [queryClient] = useState(() => new QueryClient({
     defaultOptions: {
       queries: {
@@ -20,7 +22,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <SessionProvider>
-        <PostHogAnalytics />
+        {!isSensitiveSetup && <PostHogAnalytics />}
         <LastAuthMethodRecorder />
         <InactivityTracker />
         <SessionReauthModal />

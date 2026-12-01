@@ -18,7 +18,7 @@ export function GET() {
           {
             appID: appId,
             appIDs: [appId],
-            paths: ['/wefitsave/join', '/wefitsave/join/*', '/pkg/*', '/packages/*'],
+            paths: ['/wefitsave/join', '/wefitsave/join/*', '/pkg/*', '/packages/*', '/account/setup'],
             components: [
               {
                 '/': '/wefitsave/join',
@@ -29,6 +29,9 @@ export function GET() {
               },
               {
                 '/': '/packages/*',
+              },
+              {
+                '/': '/account/setup',
               },
             ],
           },

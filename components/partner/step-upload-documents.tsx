@@ -86,7 +86,7 @@ export function StepUploadDocuments({ partnerType, country, onBack, onSubmit, is
             />
 
             {/* Dynamic Documents */}
-            {partnerType === "tour-operator" && !isSaudi && (
+            {partnerType === "tour-operator"&& !isSaudi && (
               <UploadBox 
                 label="NAHCON License" 
                 required 

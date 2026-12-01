@@ -1,4 +1,4 @@
-import { Analytics } from '@vercel/analytics/next'
+import { SafeAnalytics } from '@/components/safe-analytics'
 import type { Metadata, Viewport } from 'next'
 import { Inter, Fraunces } from 'next/font/google'
 import './globals.css'
@@ -78,7 +78,7 @@ export default function RootLayout({
         <Providers>
           {children}
         </Providers>
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {process.env.NODE_ENV === 'production' && <SafeAnalytics />}
       </body>
     </html>
   )

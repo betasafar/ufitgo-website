@@ -41,7 +41,7 @@ export function StepCompanyInfo({ partnerType, formData, updateFormData, onNext,
     const isUniversalValid = formData.country.trim() !== "" && formData.companyName.trim() !== "" && formData.cacNumber.trim() !== "" && formData.officeAddress.trim() !== ""
     
     let isDynamicValid = true
-    if (partnerType === "tour-operator" && formData.country === "Nigeria") {
+    if (partnerType === "tour-operator"&& formData.country === "Nigeria") {
       isDynamicValid = formData.nahconLicense.trim() !== ""
     }
     isValid = isUniversalValid && isDynamicValid
@@ -139,6 +139,16 @@ export function StepCompanyInfo({ partnerType, formData, updateFormData, onNext,
           <>
             {/* Universal Fields for Companies */}
             <div className="space-y-2">
+              <div className="space-y-2">
+                <label className="text-sm font-medium">{isSaudi ? "Commercial Registration (CR) Number" : "RC Number (CAC)"} <span className="text-red-500">*</span></label>
+                <input 
+                  type="text" 
+                  value={formData.cacNumber}
+                  onChange={(e) => updateFormData({ cacNumber: e.target.value })}
+                  placeholder={isSaudi ? "e.g. 1010123456" : "e.g. RC123456"}
+                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" 
+                />
+              </div>
               <label className="text-sm font-medium">Company Name <span className="text-red-500">*</span></label>
               <input 
                 type="text" 
@@ -159,16 +169,7 @@ export function StepCompanyInfo({ partnerType, formData, updateFormData, onNext,
               />
             </div>
             
-            <div className="space-y-2">
-              <label className="text-sm font-medium">{isSaudi ? "Commercial Registration (CR) Number" : "RC Number (CAC)"} <span className="text-red-500">*</span></label>
-              <input 
-                type="text" 
-                value={formData.cacNumber}
-                onChange={(e) => updateFormData({ cacNumber: e.target.value })}
-                placeholder={isSaudi ? "e.g. 1010123456" : "e.g. RC123456"}
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" 
-              />
-            </div>
+          
             <div className="space-y-2">
               <label className="text-sm font-medium">Year Established</label>
               <input 
@@ -192,7 +193,7 @@ export function StepCompanyInfo({ partnerType, formData, updateFormData, onNext,
             </div>
 
             {/* Dynamic Fields based on Partner Type */}
-            {partnerType === "tour-operator" && (
+            {partnerType === "tour-operator"&& (
               <>
                 {!isSaudi && (
                   <div className="space-y-2">
