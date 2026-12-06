@@ -4,5 +4,6 @@ import { Analytics } from "@vercel/analytics/next"
 import { usePathname } from "next/navigation"
 
 export function SafeAnalytics() {
-  return usePathname() === "/account/setup" ? null : <Analytics />
+  const pathname = usePathname()
+  return pathname === "/account/setup" || pathname === "/partners/invite" ? null : <Analytics />
 }

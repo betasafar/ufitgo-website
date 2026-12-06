@@ -10,7 +10,8 @@ import { PostHogAnalytics } from "./posthog-provider"
 import { usePathname } from "next/navigation"
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  const isSensitiveSetup = usePathname() === "/account/setup"
+  const pathname = usePathname()
+  const isSensitivePage = pathname === "/account/setup" || pathname === "/partners/invite"
   const [queryClient] = useState(() => new QueryClient({
     defaultOptions: {
       queries: {
@@ -22,7 +23,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <SessionProvider>
-        {!isSensitiveSetup && <PostHogAnalytics />}
+        {!isSensitivePage && <PostHogAnalytics />}
         <LastAuthMethodRecorder />
         <InactivityTracker />
         <SessionReauthModal />
