@@ -19,6 +19,18 @@ type PaymentProvider = "paystack" | "opay"
 
 type PaymentMethodAvailability = Record<PaymentProvider, boolean>
 
+type PolicyBand = { minDaysBefore: number; refundPercent: number }
+type CancellationPolicy = { version: number; tableKey: "hajj" | "umrah" | "standard"; bands: PolicyBand[]; customerSummary: string; fullText: string }
+
+function bandRows(bands: PolicyBand[]) {
+  const ordered = [...bands].sort((a, b) => b.minDaysBefore - a.minDaysBefore)
+  return ordered.map((band, index) => {
+    const upper = index === 0 ? null : ordered[index - 1].minDaysBefore - 1
+    const days = upper === null ? `${band.minDaysBefore}+ days` : upper === band.minDaysBefore ? `${band.minDaysBefore} days` : `${band.minDaysBefore}–${upper} days`
+    return { key: band.minDaysBefore, days, refund: band.refundPercent === 0 ? "No refund" : `${band.refundPercent}%` }
+  })
+}
+
 interface RegistrationModalProps {
   isOpen: boolean
   onClose: () => void
@@ -31,7 +43,11 @@ export function RegistrationModal({ isOpen, onClose, pkg }: RegistrationModalPro
   const queryClient = useQueryClient()
   const API_URL = (process.env.NEXT_PUBLIC_API_GATEWAY_URL || "http://localhost:8080") + "/api"
 
-  const [step, setStep] = useState(1) // 1: Terms/Summary, 2: Travel Details, 3: Success
+  const [step, setStep] = useState(1) // 1: Terms/Summary, 4: Cancellation policy, 2: Travel Details, 3: Success
+  const [policy, setPolicy] = useState<CancellationPolicy | null>(null)
+  const [policyError, setPolicyError] = useState("")
+  const [hasAcceptedPolicy, setHasAcceptedPolicy] = useState(false)
+  const [showFullPolicy, setShowFullPolicy] = useState(false)
   const [phone, setPhone] = useState("")
   const [isEditingPhone, setIsEditingPhone] = useState(true)
   const [hasAcceptedTerms, setHasAcceptedTerms] = useState(false)
@@ -150,6 +166,8 @@ export function RegistrationModal({ isOpen, onClose, pkg }: RegistrationModalPro
     if (isOpen) {
       setStep(1) // Reset step when opened
       setHasAcceptedTerms(false)
+      setHasAcceptedPolicy(false)
+      setShowFullPolicy(false)
       setBookingError("")
       const savedPhone = localStorage.getItem("ufitgo_phone")
       if (savedPhone) {
@@ -188,9 +206,17 @@ export function RegistrationModal({ isOpen, onClose, pkg }: RegistrationModalPro
     void loadPaymentMethods()
   }, [API_URL, isOpen])
 
-  const handleNextToDetails = (e: React.FormEvent) => {
+  const handleNextToDetails = async (e: React.FormEvent) => {
     e.preventDefault()
-    setStep(2)
+    setPolicyError("")
+    setStep(4)
+    try {
+      const res = await fetch(`${API_URL}/cancellation-policy/current?packageType=${encodeURIComponent(pkg.type || "standard")}`)
+      if (!res.ok) throw new Error()
+      setPolicy(await res.json())
+    } catch {
+      setPolicyError("The cancellation policy could not be loaded. Please try again.")
+    }
   }
 
   const createBookingMutation = useMutation({
@@ -299,6 +325,12 @@ export function RegistrationModal({ isOpen, onClose, pkg }: RegistrationModalPro
         try {
           const bookingId = data.bookingId || data.id || data.bookingRef;
           setBookingRef(data.bookingRef || String(bookingId))
+          const acceptRes = await fetch(`${API_URL}/bookings/${bookingId}/cancellation-policy/accept`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.accessToken}` },
+            body: JSON.stringify({ channel: "web" }),
+          })
+          if (!acceptRes.ok) throw new Error("Cancellation policy acceptance failed")
           // Trigger payment
           const payRes = await fetch(`${API_URL}/bookings/${bookingId}/installments`, {
             method: "POST",
@@ -346,11 +378,13 @@ export function RegistrationModal({ isOpen, onClose, pkg }: RegistrationModalPro
       <SheetContent side="right" className="w-full max-w-none gap-0 overflow-hidden border-0 p-0 sm:max-w-xl">
         <div className="bg-primary/5 px-6 pt-8 pb-6 border-b border-border">
           <SheetTitle className="text-xl font-bold font-serif mb-1">
-            {step === 1 ? "Register & Lock In Package" : step === 2 ? "Traveller Details" : "Booking Confirmed"}
+            {step === 1 ? "Register & Lock In Package" : step === 4 ? "Cancellation policy" : step === 2 ? "Traveller Details" : "Booking Confirmed"}
           </SheetTitle>
           <SheetDescription>
             {step === 1 
               ? "Review the terms and proceed to secure your slot." 
+              : step === 4
+              ? "Departs " + new Date(pkg.departureDate).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" })
               : step === 2 
               ? "Provide your contact and travel details."
               : "Your registration fee has been processed successfully."}
@@ -428,6 +462,41 @@ export function RegistrationModal({ isOpen, onClose, pkg }: RegistrationModalPro
               >
                 Agree & Continue
               </Button>
+            </div>
+          )}
+
+          {step === 4 && (
+            <div className="space-y-5">
+              {policyError ? <p className="text-sm font-medium text-destructive">{policyError}</p> : null}
+              {!policy && !policyError ? <Loader2 className="h-5 w-5 animate-spin text-primary" /> : null}
+              {policy ? (
+                <>
+                  <dl className="divide-y divide-border rounded-xl border border-border">
+                    {bandRows(policy.bands).map((row) => (
+                      <div key={row.key} className="flex justify-between px-4 py-3 text-sm">
+                        <dt className="text-muted-foreground">{row.days} before</dt>
+                        <dd className="font-semibold">{row.refund}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p className="text-sm text-muted-foreground">{policy.customerSummary}</p>
+                  <button type="button" onClick={() => setShowFullPolicy((value) => !value)} className="text-sm font-semibold text-primary hover:underline">
+                    {showFullPolicy ? "Hide full policy" : "Full policy"}
+                  </button>
+                  {showFullPolicy ? <p className="whitespace-pre-line text-sm text-muted-foreground">{policy.fullText}</p> : null}
+                  <label className="flex items-center gap-3 text-sm font-medium">
+                    <Checkbox checked={hasAcceptedPolicy} onCheckedChange={(checked) => setHasAcceptedPolicy(Boolean(checked))}
+                      className="size-5 rounded-md border-2 border-primary/70" aria-label="I agree to the cancellation policy" />
+                    I agree
+                  </label>
+                </>
+              ) : null}
+              <div className="flex gap-3">
+                <Button type="button" variant="outline" onClick={() => setStep(1)} className="h-12 rounded-full">Back</Button>
+                <Button type="button" disabled={!policy || !hasAcceptedPolicy} onClick={() => setStep(2)} className="h-12 flex-1 rounded-full text-base font-semibold">
+                  Continue
+                </Button>
+              </div>
             </div>
           )}
 

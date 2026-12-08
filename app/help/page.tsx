@@ -135,7 +135,7 @@ export default async function SupportPage() {
                 <div className="space-y-3">
                   <h4 className="font-semibold text-lg text-slate-900">What is your refund policy?</h4>
                   <p className="text-slate-600 text-sm leading-relaxed">
-                    Refund policies vary depending on the tour operator and package selected. Please review the specific package's cancellation policy before finalizing your booking.
+                    Registration fees are non-refundable. For initial and full payments, the refund depends on how many days before departure you cancel and whether your trip is Hajj, Umrah or another package. You see your table before you pay, and you can cancel from your Trip page in the app. Your operator processes the refund.
                   </p>
                 </div>
                 <div className="space-y-3">

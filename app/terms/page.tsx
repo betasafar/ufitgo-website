@@ -43,18 +43,29 @@ export default function TermsPage() {
 
             <h2 id="refund" className="text-2xl mt-12 mb-6 pb-2 border-b border-slate-100 scroll-mt-24">4. Payments and Refunds</h2>
             <p>
-              All payments made through UfitGo are processed using integrated third-party payment infrastructure. Refund eligibility and timelines are strictly governed by the specific cancellation policy of the independent provider associated with your booked service. UfitGo facilitates the refund process but the decision rests on the provider's predefined terms.
+              All payments made through UfitGo are processed using integrated third-party payment infrastructure. Refunds for cancelled bookings follow the UfitGo Cancellation Policy in section 5, which every operator on UfitGo has agreed to. The operator processes the refund; UfitGo&apos;s commission and payment processing charges are not refunded.
             </p>
 
             <h2 className="text-2xl mt-12 mb-6 pb-2 border-b border-slate-100">5. Booking & Savings Cancellation Policy</h2>
             <p className="mb-4">
-              <strong>Registration Fees & Initial Deposits:</strong> Unless explicitly stated otherwise by the service operator, all registration fees and initial booking deposits are completely non-refundable. These fees are used immediately to secure your slots and process preliminary logistics.
+              <strong>Registration Fees:</strong> Registration fees are non-refundable. They are used immediately to secure your slot and process preliminary logistics.
+            </p>
+            <p className="mb-4">
+              <strong>Initial and Full Payments:</strong> If you cancel, you receive a percentage of the initial and full payments you made, after UfitGo commission and payment processing charges are deducted. The percentage depends on how many days before departure you cancel and on your package type:
+            </p>
+            <ul className="mb-4 list-disc pl-6">
+              <li><strong>Hajj:</strong> 120+ days 100%; 90–119 days 75%; 60–89 days 50%; under 60 days no refund.</li>
+              <li><strong>Umrah:</strong> 60+ days 100%; 30–59 days 75%; 14–29 days 50%; under 14 days no refund.</li>
+              <li><strong>Tours and all other packages:</strong> 30+ days 100%; 14–29 days 75%; 7–13 days 50%; under 7 days no refund.</li>
+            </ul>
+            <p className="mb-4">
+              UfitGo may update these tables. The table shown to you and accepted before your first payment on a booking applies to that booking for its whole life.
             </p>
             <p className="mb-4">
               <strong>Savings Goals:</strong> If you choose to &quot;Break&quot; a savings goal before it reaches its target or maturity date, an early-exit charge may be deducted from the amount you take out. The charge, and any cap on it, are set by UfitGo from time to time and are shown to you in the app before you confirm. No early-exit charge applies once a goal has matured. The remaining balance is returned to your UfitFlex wallet, from where you can use it or withdraw it to your verified bank account, subject to your account limits.
             </p>
             <p>
-              <strong>Booking Cancellations (Instant Settlement):</strong> Because UfitGo utilizes an instant settlement architecture to pay operators immediately, we cannot process automated refunds. If you need to cancel an active booking, you <strong>must contact UfitGo Support</strong>. Our support team will liaise with the operator to determine if any refund is possible according to their strict cancellation policies.
+              <strong>How to Cancel:</strong> Cancel a paid booking from its Trip page in the UfitGo app. Your cancellation takes effect at the time you confirm it, and that time decides which refund percentage applies. Your operator then processes the refund to you. If the operator cancels your trip, you are owed everything you paid, including the registration fee. If you cannot cancel in the app, contact UfitGo Support.
             </p>
 
             <h2 className="text-2xl mt-12 mb-6 pb-2 border-b border-slate-100">6. Identity and Face Verification</h2>
