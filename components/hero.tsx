@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import Image from "next/image"
 import { ArrowRight, ShieldCheck, Star } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
+import { AppStoreBadges } from "@/components/app-store-badges"
 import { cn } from "@/lib/utils"
 
 const images = [
@@ -71,7 +72,7 @@ export function Hero() {
           Connect with trusted service providers and manage your journey through one simple platform.
         </p>
 
-        <div className="animate-fade-up delay-400 mt-10 flex w-full flex-col items-center justify-center gap-6 sm:w-auto sm:flex-row">
+        <div className="animate-fade-up delay-400 mt-10 flex w-full flex-col items-center justify-center gap-6 sm:w-auto sm:flex-wrap sm:flex-row">
           <a
             href="/packages"
             className={cn(buttonVariants({ size: "lg" }), "h-14 gap-2 rounded-full px-8 text-base font-semibold w-full sm:w-auto bg-[#f1a10d] text-[#000] shadow-[0_18px_38px_rgba(241,161,13,0.28)] hover:bg-[#d9900c] hover:-translate-y-0.5")}
@@ -83,12 +84,11 @@ export function Hero() {
             Explore Hajj & Umrah
             <ArrowRight className="h-4 w-4 ml-1" />
           </a> */}
-          <a
-            href="/#mobile-app"
-            className={cn(buttonVariants({ size: "lg", variant: "outline" }), "rounded-full h-14 px-12 text-base font-semibold w-full sm:w-auto border-zinc-600 bg-transparent text-white hover:bg-zinc-800 hover:text-white")}>
-            Get the app
-          </a>
+          <AppStoreBadges />
         </div>
+        <p className="animate-fade-up delay-400 mt-4 text-xs font-medium text-zinc-500">
+          UfitGo is now live — download the app to book and manage your trips on the go.
+        </p>
 
         <div className="mt-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
           <div className="flex items-center gap-2 text-sm font-medium text-zinc-300">
